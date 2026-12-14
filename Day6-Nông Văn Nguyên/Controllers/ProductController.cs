@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Day6_Nông_Văn_Nguyên.Models;
 
+// Người dùng phải đăng nhập để xem sản phẩm.
 [Authorize]
 public class ProductController : Controller
 {
@@ -14,13 +14,13 @@ public class ProductController : Controller
         _context = context;
     }
 
-    // GET: PRODUCTS
-    public async Task<IActionResult> Index()    
+    // GET: Product
+    public async Task<IActionResult> Index()
     {
         return View(await _context.Product.ToListAsync());
     }
 
-    // GET: PRODUCTS/Details/5
+    // GET: Product/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -38,16 +38,15 @@ public class ProductController : Controller
         return View(product);
     }
 
-    // GET: PRODUCTS/Create
+    // Chỉ Admin được thêm, sửa và xóa sản phẩm.
+    // GET: Product/Create
     [Authorize(Roles = "Admin")]
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: PRODUCTS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Product/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
@@ -62,7 +61,7 @@ public class ProductController : Controller
         return View(product);
     }
 
-    // GET: PRODUCTS/Edit/5
+    // GET: Product/Edit/5
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
@@ -79,9 +78,7 @@ public class ProductController : Controller
         return View(product);
     }
 
-    // POST: PRODUCTS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Product/Edit/5
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]
@@ -115,7 +112,7 @@ public class ProductController : Controller
         return View(product);
     }
 
-    // GET: PRODUCTS/Delete/5
+    // GET: Product/Delete/5
     [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
@@ -134,7 +131,7 @@ public class ProductController : Controller
         return View(product);
     }
 
-    // POST: PRODUCTS/Delete/5
+    // POST: Product/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Admin")]

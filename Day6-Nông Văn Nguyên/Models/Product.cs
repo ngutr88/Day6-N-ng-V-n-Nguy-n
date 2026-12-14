@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Day6_N\u00F4ng_V\u0103n_Nguy\u00EAn.Models
+namespace Day6_Nông_Văn_Nguyên.Models
 {
     public class Product
     {
