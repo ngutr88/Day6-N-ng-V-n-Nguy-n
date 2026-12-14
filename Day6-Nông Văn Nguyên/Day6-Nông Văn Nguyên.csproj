@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <UserSecretsId>day6-4ca716d0-a9d1-4265-a05f-ea827248f951</UserSecretsId>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Day6_Nông_Văn_Nguyên</RootNamespace>

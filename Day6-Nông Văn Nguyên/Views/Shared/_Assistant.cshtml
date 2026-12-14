@@ -1,0 +1,22 @@
+<button class="btn btn-primary rounded-pill shadow position-fixed end-0 bottom-0 m-3 px-3"
+        type="button" data-bs-toggle="offcanvas" data-bs-target="#assistant" aria-controls="assistant">
+    <span aria-hidden="true">✦</span> Trợ lý AI
+</button>
+
+<aside class="offcanvas offcanvas-end" tabindex="-1" id="assistant" aria-labelledby="assistant-title">
+    <div class="offcanvas-header border-bottom">
+        <h2 class="h5 mb-0" id="assistant-title">Trợ lý Day6</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Đóng"></button>
+    </div>
+    <div id="conversation" class="offcanvas-body bg-light" role="log" aria-label="Cuộc trò chuyện">
+        <p class="bg-white rounded-3 p-3 shadow-sm">Chào bạn! Bạn cần hướng dẫn quản lý sản phẩm hay muốn hỏi điều gì khác?</p>
+    </div>
+    <form asp-controller="Assistant" asp-action="Ask" method="post" id="chat-form" class="p-3 border-top">
+        <div class="d-flex align-items-end gap-2">
+            <textarea class="form-control" rows="2" maxlength="2000" required aria-label="Câu hỏi"
+                      placeholder="Nhập câu hỏi…"></textarea>
+            <button type="submit" class="btn btn-primary">Gửi</button>
+        </div>
+        <small class="text-muted">Nội dung chat được gửi tới Gemini. Đừng nhập mật khẩu hoặc khóa API.</small>
+    </form>
+</aside>

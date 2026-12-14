@@ -1,3 +1,5 @@
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 
@@ -17,6 +19,20 @@ builder.Services.ConfigureApplicationCookie(cookie =>
     cookie.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+builder.Services.AddHttpClient("Gemini", client =>
+{
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/v1beta/models/");
+    client.Timeout = TimeSpan.FromSeconds(40);
+}).RedactLoggedHeaders(new[] { "x-goog-api-key" });
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = 429;
+    options.AddPolicy("Chat", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.Identity?.Name ?? "guest",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+});
+
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
@@ -33,6 +49,7 @@ app.UseRouting();
 // Xác thực người dùng trước khi kiểm tra quyền truy cập
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapStaticAssets();
 app.MapControllerRoute(
