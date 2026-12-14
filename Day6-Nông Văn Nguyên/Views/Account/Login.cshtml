@@ -1,0 +1,15 @@
+@model string
+@{ ViewData["Title"] = "Đăng nhập"; }
+<div class="col-md-6 col-lg-4 mx-auto mt-5 card shadow-sm p-4">
+    <h1 class="h3 text-center">Đăng nhập</h1>
+    <form asp-action="Login" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <label for="Email">Email</label>
+        <input class="form-control mb-3" type="email" id="Email" name="Email" autocomplete="username" required />
+        <label for="Password">Mật khẩu</label>
+        <input class="form-control mb-3" type="password" id="Password" name="Password" autocomplete="current-password" required />
+        <input type="hidden" name="returnUrl" value="@Model" />
+        <label><input type="checkbox" name="RememberMe" value="true" /> Ghi nhớ đăng nhập</label>
+        <button class="btn btn-primary w-100 mt-3">Đăng nhập</button>
+    </form>
+</div>
